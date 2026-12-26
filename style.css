@@ -407,3 +407,6 @@ body { font-size: 16px; }
 .sopen { all: unset; box-sizing: border-box; flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 0; min-height: 48px; cursor: pointer; } .sopen:focus-visible { outline: 2px solid var(--accent2); border-radius: 10px; } .okv { font-size: 13px; white-space: nowrap; } .okv.way { color: var(--muted); } .srow.gone { opacity: .5; } .srow { -webkit-user-select: none; user-select: none; }
 .rcpt { display: block; width: 100%; max-height: 34vh; object-fit: contain; background: var(--panel); border-radius: 16px; margin: 4px 0 12px; }
 .ocr { white-space: pre-wrap; background: var(--panel); border-radius: 12px; padding: 12px 14px; font: 13px/1.5 inherit; font-family: inherit; max-height: 50vh; overflow: auto; margin: 4px 0; user-select: text; -webkit-user-select: text; }
+.btn.del { color: var(--red); min-height: 48px; }
+h2.wk small { color: var(--muted); font-weight: 400; }
+.parts { display: grid; gap: 8px; } .parts > div { display: grid; grid-template-columns: 1fr 104px 44px; gap: 8px; align-items: center; } .papp .parts select { min-width: 0; min-height: 48px; font-size: 16px; } .papp .parts input { min-height: 48px; font-size: 17px; text-align: center; } .parts .btn { min-height: 48px; padding: 0; } .papp .parts .pf { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
