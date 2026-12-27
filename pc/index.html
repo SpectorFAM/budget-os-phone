@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-htAEeDw4B7QfXUoP1aYVn2t9C6e0ved5mPnqrZuhugw='; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; frame-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0f14">
+<title>Budget OS v0.28.8</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA/0lEQVR42u3ZrwrCUBSA8T2CKMiCQWZRUBEMVuOC0bAHMBtlxSxoMSgYjStG83wIH8BH8A2OHGHg/pkUtrsvfOXelfPjph2rZjtS5SwAAAAAAAAAAAAAAAAAAAAAAAAAgCLVGk1ktt+JF5xjTf1VNQAWt6usn4/MfoVQaIC84TV9CQAAAAAAAAAAQLkAGv2x9MKLDO5hLD3TO+MBOsdtavgovTMeIG/4KAAAAAAAAAAoGUC9O5T2aSNOcEjVdF3zAVr+MnN4TWEqDaABAAAAAAAAAADmAtje/I2QV/KP0Lc+v00uRf+xIGU9DgAAAAAAAAAAAAAAAAAAAAAAAFSuF4/AinQ2PyVGAAAAAElFTkSuQmCC">
+<link rel="manifest" href="manifest.webmanifest">
+<style>:root { color-scheme: dark; }
+html, body, #root { margin: 0; height: 100%; background: #0b0f14; }
+#root { display: flex; flex-direction: column; font-family: "Heebo", "Assistant", "Segoe UI", system-ui, sans-serif; }
+.shell-bar { flex: none; display: flex; justify-content: center; padding: 8px; background: #121821; border-bottom: 1px solid #243040; }
+.shell-sw { display: grid; grid-template-columns: 1fr 1fr; width: min(280px, 90vw); padding: 4px; border-radius: 999px; background: #0b0f14; border: 1px solid #243040; }
+.shell-sw button { all: unset; box-sizing: border-box; text-align: center; padding: 7px 0; border-radius: 999px; font-size: 15px; font-weight: 600; color: #8b98a8; cursor: pointer; transition: background .15s, color .15s; }
+.shell-sw button:hover { color: #e6edf3; }
+.shell-sw button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+.shell-sw button.on { background: #2dd4bf; color: #032; }
+.shell-stage { flex: 1; position: relative; min-height: 0; }
+.shell-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; color-scheme: dark; }
+.shell-stage iframe.on { visibility: visible; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>"use strict";(()=>{var m=location.pathname==="/"||location.pathname==="/business",b=m?{home:"/app/home",biz:"/app/business"}:{home:"home.html",biz:"business.html"},l={get:e=>{try{return sessionStorage.getItem(e)??""}catch{return""}},set:(e,t)=>{try{sessionStorage.setItem(e,t)}catch{}}},d={get:e=>{try{return localStorage.getItem(e)??""}catch{return""}},set:(e,t)=>{try{localStorage.setItem(e,t)}catch{}}},s=null;window.__bosToken={token:"",expiresAt:0};var a={},i=location.pathname==="/business"||!s&&d.get("bos-side")==="biz"?"biz":"home",n=document.createElement("nav"),c=document.createElement("div");n.className="shell-bar";c.className="shell-stage";n.innerHTML='<div class="shell-sw" role="tablist" aria-label="מעבר בין פרטי לעסקי"><button role="tab" data-s="home">פרטי</button><button role="tab" data-s="biz">עסקי</button></div>';document.getElementById("root").append(n,c);function h(e){i=e,s||(d.set("bos-side",e),location.pathname==="/business"&&history.replaceState(null,"",`/${location.search}`));let t=a[e];if(!t)t=document.createElement("iframe"),t.title=e==="home"?"פרטי":"עסקי",s?t.srcdoc=s[e]:t.src=b[e]+location.search+l.get(`bos-at-${e}`),a[e]=t,c.append(t);else try{t.contentWindow?.dispatchEvent(new Event("bos-show"))}catch{}for(let o of["home","biz"])a[o]?.classList.toggle("on",o===e);n.querySelectorAll("button").forEach(o=>{let r=o.dataset.s===e;o.classList.toggle("on",r),o.setAttribute("aria-selected",String(r))})}n.querySelectorAll("button").forEach(e=>{e.onclick=()=>{e.dataset.s!==i&&h(e.dataset.s)}});window.addEventListener("pagehide",()=>{for(let e of["home","biz"])try{let t=a[e]?.contentWindow?.location.hash;t!==void 0&&!s&&l.set(`bos-at-${e}`,t)}catch{}});h(i);})();
+</script>
+</body>
+</html>
